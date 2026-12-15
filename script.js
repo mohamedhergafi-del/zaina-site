@@ -48,13 +48,14 @@ function render(){
  document.getElementById('cartsend').textContent=tx(T.send);
  document.getElementById('carthint').textContent=tx(T.hint);
  document.getElementById('carttitle').textContent=tx(T.sel);
- document.getElementById('fname').placeholder=tx(T.name);document.getElementById('fdate').placeholder=tx(T.date);document.getElementById('fplace').placeholder=tx(T.place);
+ document.getElementById('fname').placeholder=tx(T.name);document.getElementById('fdatel').textContent=tx(T.date);document.getElementById('fplace').placeholder=tx(T.place);
 }
 function init(){
  var d=document.createElement('div');
- d.innerHTML='<div class="dim"></div><aside class="drawer" role="dialog" aria-modal="true"><button class="x" aria-label="Close">×</button><h3 id="carttitle"></h3><p id="carthint" style="color:#cdb99d;font-size:14px"></p><div id="cartbody"></div><form id="cartform" style="display:none;flex-direction:column;gap:10px"><input id="fname" autocomplete="name"><input id="fdate"><input id="fplace"><a id="cartsend" class="btn gold" target="_blank" rel="noopener" href="#"></a></form></aside><div class="toast"></div>';
+ d.innerHTML='<div class="dim"></div><aside class="drawer" role="dialog" aria-modal="true"><button class="x" aria-label="Close">×</button><h3 id="carttitle"></h3><p id="carthint" style="color:#cdb99d;font-size:14px"></p><div id="cartbody"></div><form id="cartform" style="display:none;flex-direction:column;gap:10px"><input id="fname" autocomplete="name"><label class="dl" for="fdate" id="fdatel"></label><input id="fdate" type="date"><input id="fplace"><a id="cartsend" class="btn gold" target="_blank" rel="noopener" href="#"></a></form></aside><div class="toast"></div>';
  while(d.firstChild)document.body.appendChild(d.firstChild);
  document.querySelectorAll('.cartbtn').forEach(function(b){b.onclick=openCart});
+ var fd=document.getElementById('fdate');fd.min=new Date().toISOString().slice(0,10);
  document.querySelector('.dim').onclick=closeCart;document.querySelector('.drawer .x').onclick=closeCart;
  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeCart()});
  document.querySelectorAll('.lang').forEach(function(b){b.onclick=function(){lang=lang==='ar'?'fr':'ar';ss('zaina:lang',lang);render()}});
@@ -63,7 +64,7 @@ function init(){
  document.getElementById('cartsend').onclick=function(e){
   var c=cart();if(!c.length){e.preventDefault();return}
   var m='Bonjour ZAÏNA Évents 👋\nJe souhaite un devis pour :\n'+c.map(function(id){return '• '+svc(id).name.fr}).join('\n');
-  var n=document.getElementById('fname').value.trim(),dt=document.getElementById('fdate').value.trim(),pl=document.getElementById('fplace').value.trim();
+  var n=document.getElementById('fname').value.trim(),dt=document.getElementById('fdate').value.split('-').reverse().join('/'),pl=document.getElementById('fplace').value.trim();
   if(n)m+='\n\nNom : '+n;if(dt)m+='\nDate : '+dt;if(pl)m+='\nLieu : '+pl;m+='\n\nMerci !';
   this.href=wa(m)};
  // quote links
